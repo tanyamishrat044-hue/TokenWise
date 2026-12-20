@@ -27,6 +27,7 @@ import type {
 import { optimizeAllWorkloads } from "@/lib/costEngine";
 import ResultsPanel from "./ResultsPanel";
 import IntakePanel from "./IntakePanel";
+import ReportActions from "./ReportActions";
 
 const defaultSnapshot = JSON.stringify([
   createWorkload("workload-1"),
@@ -258,13 +259,15 @@ export default function OptimizerPage() {
           </span>
 
         </div>
-<IntakePanel
-  onApply={(lines) => {
-    saveWorkloads(lines);
-    setReportState(null);
-    setMessage("");
-  }}
-/>
+
+        <IntakePanel
+          onApply={(lines) => {
+            saveWorkloads(lines);
+            setReportState(null);
+            setMessage("");
+          }}
+        />
+
         <form
           onSubmit={handleSubmit}
           className="mt-10 space-y-6"
@@ -304,7 +307,6 @@ export default function OptimizerPage() {
                     value={line.provider}
                     onChange={(event) => {
                       const provider = event.target.value;
-
                       const models =
                         getModelsByProvider(provider);
 
@@ -316,18 +318,14 @@ export default function OptimizerPage() {
                       });
                     }}
                   >
-
                     {PROVIDERS.map((provider) => (
-
                       <option
                         key={provider}
                         value={provider}
                       >
                         {provider}
                       </option>
-
                     ))}
-
                   </select>
                 </label>
 
@@ -343,20 +341,16 @@ export default function OptimizerPage() {
                       })
                     }
                   >
-
                     {getModelsByProvider(line.provider).map(
                       (model) => (
-
                         <option
                           key={model.id}
                           value={model.id}
                         >
                           {model.name}
                         </option>
-
                       )
                     )}
-
                   </select>
                 </label>
 
@@ -436,16 +430,13 @@ export default function OptimizerPage() {
                       })
                     }
                   >
-
                     {TASK_TYPES.map((task) => (
-
                       <option key={task} value={task}>
                         {task}
                       </option>
-
                     ))}
-
                   </select>
+
                 </label>
 
                 <label className={labelClass}>
@@ -461,15 +452,14 @@ export default function OptimizerPage() {
                       })
                     }
                   >
-
                     {QUALITY_REQUIREMENTS.map((quality) => (
-
-                      <option key={quality} value={quality}>
+                      <option
+                        key={quality}
+                        value={quality}
+                      >
                         {quality}
                       </option>
-
                     ))}
-
                   </select>
                 </label>
 
@@ -563,7 +553,16 @@ export default function OptimizerPage() {
 
         {reportState?.snapshot === snapshot && (
 
-          <ResultsPanel report={reportState.report} />
+          <>
+            <ResultsPanel report={reportState.report} />
+
+            <ReportActions
+              workloads={workloads}
+              monthlySavings={
+                reportState.report.monthlySavings
+              }
+            />
+          </>
 
         )}
 
