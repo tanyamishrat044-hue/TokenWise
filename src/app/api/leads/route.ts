@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { sendReportEmail } from "@/lib/emailService";
 
 import {
   consumeRateLimit,
@@ -123,10 +124,16 @@ export async function POST(request: Request) {
       throw new Error("Lead storage failed.");
     }
 
+    const emailStatus = await sendReportEmail(
+      email,
+      reportId
+    );
+
     return NextResponse.json(
       {
         saved: true,
         reportId,
+        emailStatus,
       },
       { status: 201 }
     );

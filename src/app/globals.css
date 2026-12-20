@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b1120;
+  --foreground: #e2e8f0;
 }
 
 @theme inline {
@@ -12,15 +12,118 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-indigo-50: #f0fdfa;
+  --color-indigo-100: #ccfbf1;
+  --color-indigo-200: #99f6e4;
+  --color-indigo-300: #5eead4;
+  --color-indigo-400: #2dd4bf;
+  --color-indigo-500: #0d9488;
+  --color-indigo-600: #0f766e;
+  --color-indigo-700: #115e59;
+  --color-indigo-800: #134e4a;
+  --color-indigo-900: #134e4a;
+  --color-indigo-950: #042f2e;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #dbe5e7;
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #14b8a6;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #99f6e4;
+    color: #0b1120;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+main.bg-slate-50 {
+  background-color: #f4f8f8;
+  background-image: radial-gradient(
+    ellipse at top right,
+    rgba(45, 212, 191, 0.08),
+    transparent 45%
+  );
+  color-scheme: light;
+}
+
+main.bg-slate-50 > header {
+  background: #0b1120;
+  border-color: #253449;
+}
+
+main.bg-slate-50 > header a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #5eead4;
+}
+
+main.bg-slate-50 > header a:first-child::before {
+  content: "T";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.4rem;
+  width: 2.4rem;
+  border-radius: 0.7rem;
+  background: #2dd4bf;
+  color: #0b1120;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+main.bg-slate-50 > header a:last-child {
+  color: #cbd5e1;
+}
+
+main.bg-slate-50 > header a:last-child:hover {
+  color: #5eead4;
+}
+
+main.bg-slate-50 .shadow-sm {
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.045);
+}
+
+input[type="range"] {
+  accent-color: #0f766e;
+}
+
+@media (max-width: 480px) {
+  main.bg-slate-50 > section,
+  main.bg-slate-50 > header > div {
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

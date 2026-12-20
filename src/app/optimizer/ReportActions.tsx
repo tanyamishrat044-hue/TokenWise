@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -130,7 +130,7 @@ export default function ReportActions({
       }
 
       setStatus(
-        "Your report and request have been saved successfully."
+        data.emailStatus === "accepted" ? "Report saved. Email accepted for delivery." : "Report saved. Email could not be sent; copy your report link below."
       );
 
     } catch (error) {
@@ -290,8 +290,8 @@ export default function ReportActions({
               >
                 <option value="">Select spend range</option>
                 <option value="Under $100">Under $100</option>
-                <option value="$100-$999">$100–$999</option>
-                <option value="$1000-$9999">$1,000–$9,999</option>
+                <option value="$100-$999">$100â€“$999</option>
+                <option value="$1000-$9999">$1,000â€“$9,999</option>
                 <option value="$10000+">$10,000+</option>
               </select>
 
@@ -410,3 +410,4 @@ export default function ReportActions({
     </section>
   );
 }
+

@@ -1,3 +1,4 @@
+﻿import { getTaskQualityTier, fitsKnownOutputLimit } from "../data/modelQuality";
 
 import {
   AI_MODELS,
@@ -251,6 +252,19 @@ export function optimizeWorkload(
 
   const minimumTier = requiredTier(line);
 
+  const taskRank = (model: AIModel): number => {
+    const tier = getTaskQualityTier(model.id, line.taskType);
+
+    if (
+      !tier ||
+      !fitsKnownOutputLimit(model.id, line.outputTokens)
+    ) {
+      return 0;
+    }
+
+    return TIER_RANK[tier];
+  };
+
   // Keep the current model as the baseline option.
   const baselinePlan = evaluatePlan(
     line,
@@ -265,7 +279,7 @@ export function optimizeWorkload(
 
   const eligibleModels = AI_MODELS.filter(
     (model) =>
-      TIER_RANK[model.tier] >= TIER_RANK[minimumTier] &&
+      taskRank(model) >= TIER_RANK[minimumTier] &&
       (
         model.id === currentModel.id ||
         !model.name.includes("(Preview)")
@@ -275,7 +289,7 @@ export function optimizeWorkload(
   // Compare eligible replacement models.
   const modelOptions = eligibleModels
     .map((model) => ({
-      model,
+      model: { ...model, tier: getTaskQualityTier(model.id, line.taskType) ?? model.tier },
       cost: estimateTraffic(
         line,
         model,
@@ -318,7 +332,7 @@ export function optimizeWorkload(
   if (
     line.quality !== "Must stay frontier" &&
     SIMPLE_TASKS.includes(line.taskType) &&
-    TIER_RANK[currentModel.tier] >=
+    taskRank(currentModel) >=
       TIER_RANK[minimumTier]
   ) {
     const routedRequests = Math.floor(
@@ -328,7 +342,7 @@ export function optimizeWorkload(
     if (routedRequests > 0) {
       for (const model of AI_MODELS) {
         if (
-          model.tier !== "small" ||
+          taskRank(model) !== TIER_RANK.small ||
           model.id === currentModel.id ||
           model.name.includes("(Preview)")
         ) {
@@ -417,9 +431,9 @@ export function optimizeWorkload(
     reason,
 
     qualityWarning:
-      TIER_RANK[currentModel.tier] <
+      taskRank(currentModel) <
       TIER_RANK[minimumTier]
-        ? "Current model is below the requested quality tier."
+        ? "Current model does not meet the estimated task quality or known output limit."
         : null,
 
     currentMonthlyCost: currentCost,
@@ -510,4 +524,5 @@ export function optimizeAllWorkloads(
       (currentMonthlyCost - withCommitmentMonthlyCost) * 12,
   };
 }
+
 
