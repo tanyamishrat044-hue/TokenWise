@@ -26,6 +26,7 @@ import type {
 
 import { optimizeAllWorkloads } from "@/lib/costEngine";
 import ResultsPanel from "./ResultsPanel";
+import IntakePanel from "./IntakePanel";
 
 const defaultSnapshot = JSON.stringify([
   createWorkload("workload-1"),
@@ -257,7 +258,13 @@ export default function OptimizerPage() {
           </span>
 
         </div>
-
+<IntakePanel
+  onApply={(lines) => {
+    saveWorkloads(lines);
+    setReportState(null);
+    setMessage("");
+  }}
+/>
         <form
           onSubmit={handleSubmit}
           className="mt-10 space-y-6"
