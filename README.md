@@ -8,7 +8,7 @@ requirements and pricing assumptions.
 
 ## Live application
 
-Deployment verification pending.
+[Open live TokenWise application](https://token-wise-phi.vercel.app/)
 
 ## Features
 
@@ -21,7 +21,7 @@ Deployment verification pending.
 - Hypothetical Meterline committed-capacity scenario.
 - Supabase report persistence and optional lead capture.
 - Shareable reports and dynamic Open Graph previews.
-- Transactional email integration.
+- Transactional email integration with report-link fallback.
 - Rate limiting and daily LLM budget controls.
 - Twenty passing automated tests.
 - GitHub Actions continuous integration.
@@ -33,12 +33,31 @@ Supabase PostgreSQL, Brevo, Node.js and GitHub Actions.
 
 ## Screenshots
 
-Application screenshots will be added following
-final production verification.
+### Landing page
+
+![Landing page](docs/screenshots/landing.png)
+
+### AI workload optimizer
+
+![AI workload optimizer](docs/screenshots/optimizer.png)
+
+### Optimization results
+
+![Optimization results](docs/screenshots/report.png)
+
+### Mobile performance audits
+
+Both landing and optimizer pages achieved 100 in Performance,
+Accessibility, Best Practices and SEO in the recorded lab audits.
+
+- [Landing page audit](docs/screenshots/lighthouse-landing.png)
+- [Optimizer page audit](docs/screenshots/lighthouse-optimizer.png)
 
 ## Demo video
 
-Demo recording and video link pending.
+[Watch product demonstration](https://drive.google.com/file/d/1JPQYO2HHBAkFHsvysazUxYP__Bh20ueh/view?usp=sharing)
+
+Duration: approximately 3 minutes 57 seconds.
 
 ## Quick start
 
@@ -159,8 +178,20 @@ Pricing is a reviewed snapshot rather than live billing data.
 DeepSeek currently has only two distinct direct API models.
 Model quality estimates are not guaranteed equivalence.
 
-Email delivery, production performance and genuine customer
-research require final verification.
+Transactional email delivery remains unresolved in production.
+Report saving and shareable links work independently.
+
+Gemini may occasionally return service availability errors.
+The manual optimizer remains available.
+
+Mobile lab performance audits passed; real-user performance
+has not yet been established.
+
+The required customer interviews were not completed.
+The repository also does not meet the five-distinct-commit-days
+requirement. No research results or commit history were fabricated.
 
 Meterline is a fictional company. Its 20% committed-use
 discount is an assignment assumption.
+
+

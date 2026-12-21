@@ -1,4 +1,4 @@
-# TokenWise — Automated Tests
+﻿# TokenWise — Automated Tests
 
 ## Running tests
 
@@ -70,11 +70,52 @@ Date: 2026-12-21
 - Supabase report and lead storage: Passed.
 - Public report URL on localhost: Passed.
 - Dynamic Open Graph image on localhost: Passed.
-- Transactional email inbox delivery: Pending.
-- Deployed application verification: Pending.
+- Transactional email inbox delivery: Failed in production; report-link fallback works.
+- Deployed application verification: Completed with limitations documented below.
 
 ## Continuous integration
 
 The workflow at .github/workflows/ci.yml runs lint,
 TypeScript checks and automated tests on main branch
 pushes and pull requests.
+
+## Production verification — 2026-12-21
+
+Live application: https://token-wise-phi.vercel.app/
+
+| Check | Result |
+| --- | --- |
+| Vercel production deployment | Passed |
+| Landing and optimizer pages | Passed |
+| Gemini workload extraction | Passed during demo; intermittent 503 observed |
+| Cost calculation | Passed |
+| Supabase report persistence | Passed |
+| Public shareable report | Passed |
+| Transactional email delivery | Failed: Brevo 401 unauthorized |
+| Report link fallback | Passed |
+
+### Demonstration workload
+
+- Monthly requests: 50,000
+- Input tokens: 2,000 per request
+- Output tokens: 500 per request
+- Current monthly cost: $1,800
+- Estimated optimized monthly cost: $27.50
+- Potential annual savings: $21,270
+
+Savings are estimates and require workload-specific quality validation.
+
+### Mobile PageSpeed Insights
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| Landing | 100 | 100 | 100 | 100 |
+| Optimizer | 100 | 100 | 100 | 100 |
+
+These are lab audit scores, not real-user performance data.
+
+Evidence:
+- docs/screenshots/lighthouse-landing.png
+- docs/screenshots/lighthouse-optimizer.png
+- docs/screenshots/report.png
+

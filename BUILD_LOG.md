@@ -80,7 +80,7 @@ testing and documentation.
 
 ## Day 6 — 2026-12-21
 
-**Hours worked:** In progress; final total pending.
+**Hours worked:** 8
 
 **Shipped today:** Implemented and tested the workload optimizer,
 deterministic cost engine, Gemini intake, Supabase persistence,
@@ -109,3 +109,16 @@ on additional days without separate commits.
 
 The Git history and build log have not been backdated
 or fabricated to meet the assignment requirements.
+
+## Final deployment and verification
+
+- Deployed TokenWise to Vercel.
+- Configured production environment variables.
+- Diagnosed and corrected Supabase connection configuration.
+- Verified AI intake and cost calculations.
+- Verified shareable reports.
+- Recorded mobile PageSpeed Insights audit scores.
+- Captured five documentation screenshots.
+- Recorded a product demonstration video.
+- Documented unresolved email delivery and incomplete customer research.
+
