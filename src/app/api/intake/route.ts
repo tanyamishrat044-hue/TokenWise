@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 
 import {
   INTAKE_JSON_SCHEMA,
@@ -21,10 +21,12 @@ const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const MAX_DESCRIPTION_LENGTH = 2000;
 
 export async function POST(request: Request) {
+  let stage = "configuration";
   try {
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
+      console.error("Gemini configuration missing.");
       return NextResponse.json(
         {
           error:
@@ -34,6 +36,7 @@ export async function POST(request: Request) {
       );
     }
 
+    stage = "rate-limit";
     const allowed = await consumeRateLimit(
       request,
       "intake",
@@ -77,6 +80,7 @@ export async function POST(request: Request) {
       );
     }
 
+    stage = "budget";
     const budgetAvailable = await reserveIntakeBudget();
 
     if (!budgetAvailable) {
@@ -89,6 +93,7 @@ export async function POST(request: Request) {
       );
     }
 
+    stage = "gemini-request";
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
       {
@@ -131,6 +136,7 @@ export async function POST(request: Request) {
     );
 
     if (!response.ok) {
+      console.error("Gemini HTTP status:", response.status);
       const details = await response.json().catch(() => null);
 
 if (process.env.NODE_ENV === "development") {
@@ -152,6 +158,7 @@ if (process.env.NODE_ENV === "development") {
       );
     }
 
+    stage = "gemini-response";
     const result = (await response.json()) as {
       candidates?: {
         finishReason?: string;
@@ -182,11 +189,13 @@ if (process.env.NODE_ENV === "development") {
       throw new Error("Empty AI response.");
     }
 
+    stage = "schema-validation";
     const lines = parseIntakeOutput(JSON.parse(text));
 
     return NextResponse.json({ lines });
 
   } catch (error) {
+    console.error("AI intake failed:", stage, error instanceof Error ? error.name : "UnknownError");
     if (error instanceof RequestError) {
       return NextResponse.json(
         { error: error.message },
@@ -203,3 +212,4 @@ if (process.env.NODE_ENV === "development") {
     );
   }
 }
+

@@ -1,4 +1,4 @@
-import "server-only";
+﻿import "server-only";
 
 import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
@@ -48,7 +48,7 @@ export async function consumeRateLimit(
 ): Promise<boolean> {
   const supabase = getSupabaseAdmin();
 
-  const { data, error } = await supabase.rpc(
+  const { data, error, status } = await supabase.rpc(
     "consume_rate_limit",
     {
       p_route: route,
@@ -59,6 +59,7 @@ export async function consumeRateLimit(
   );
 
   if (error) {
+    console.error("Rate limit RPC failed:", status, error.code);
     throw new Error("Rate limit service unavailable.");
   }
 
@@ -68,7 +69,7 @@ export async function consumeRateLimit(
 export async function reserveIntakeBudget(): Promise<boolean> {
   const supabase = getSupabaseAdmin();
 
-  const { data, error } = await supabase.rpc(
+  const { data, error, status } = await supabase.rpc(
     "reserve_intake_budget",
     {
       p_reserve_micros: 500000,
@@ -76,6 +77,7 @@ export async function reserveIntakeBudget(): Promise<boolean> {
   );
 
   if (error) {
+    console.error("Budget RPC failed:", status, error.code);
     throw new Error("Budget service unavailable.");
   }
 
@@ -136,4 +138,5 @@ export async function readLimitedJson(
     throw new RequestError(400, "Invalid JSON input.");
   }
 }
+
 
